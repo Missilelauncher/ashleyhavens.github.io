@@ -3,441 +3,459 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ashley havens</title>
-<meta name="description" content="Ashley Havens — human-centered designer at Stanford working across live and digital experiences, visual art, music, and sustainability.">
-<link rel="preload" as="image" href="assets/skybg.png">
+<title>Ashley Havens</title>
+<meta name="description" content="Ashley Havens is a human-centered designer at Stanford interested in live and digital experiences, visual art, music, and sustainability.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  /* header hides on the landing, slides down once you scroll */
+  .mast { position: fixed; left: 0; right: 0; translate: 0 -110%; transition: translate 0.45s cubic-bezier(.2,.8,.2,1); }
+  .mast.show { translate: 0 0; }
 
-  html, body {
-    width: 100%; height: 100%;
-    overflow: hidden;
-    background: #fff;
-    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-    cursor: crosshair;
+  /* section openers */
+  .sec { margin: clamp(80px, 10vw, 140px) var(--gutter) 0; position: relative; }
+  .sec-head { position: relative; padding-top: 18px; margin-bottom: clamp(24px, 3vw, 40px); }
+  .sec-head::before { content: ''; position: absolute; left: 0; right: 0; top: 0; }
+  .d-squig::before {   /* squiggly divider */
+    top: -5px; height: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M0 6 Q7 0 14 6 T28 6' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") repeat-x 0 0 / 28px 12px;
   }
+  .sec-head h2 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; }
+  .sec-head h2.ttl { font-size: clamp(46px, 4.8vw, 66px); font-weight: 400; line-height: 0.8; letter-spacing: 0; }
+  #contact .sec-head { padding-top: 26px; }
+  /* contact is a black band that bookends the page like the landing */
+  .sec.dark { margin: clamp(80px, 10vw, 140px) 0 0; padding: clamp(56px, 7vw, 100px) var(--gutter) clamp(70px, 9vw, 120px); background: #000; color: #fff; }
+  .sec.dark .d-squig::before { filter: invert(1); }
+  .sec.dark + .sec.dark { margin-top: 0; }
 
-  /* ════════════════════════════════════════
-     LOADER
-  ════════════════════════════════════════ */
-  #loader {
-    position: fixed;
-    inset: 0;
-    background: #fff;
-    z-index: 1000;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 28px;
-    transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1),
-                opacity   0.3s ease 0.18s;
+  /* ── LANDING: all black. The name is drawn in thin horizontal stripes (after the NY30 poster):
+     ashley in confetti colors, havens in white, tucked in under ashley so its s sits beside the y's tail. ── */
+  .landing { position: relative; background: #fff; }
+  .stage {
+    position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #000; color: #fff; isolation: isolate;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: clamp(22px, 3vw, 40px) var(--gutter) clamp(18px, 2.4vw, 30px);
   }
-  #loader.leave {
-    transform: translateY(-100%);
-    opacity: 0;
-    pointer-events: none;
+  /* as you scroll, white rises from the bottom behind a long soft fade; everything it passes over inverts */
+  .wipe {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none;
+    height: calc(var(--p, 0) * (100% + 60svh));
+    /* the fade is 60svh long, or squeezed to fit while the wipe is still short, so the bottom edge is always white */
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0, rgba(255,255,255,0.5) min(30svh, 50%), #fff min(60svh, 100%));
   }
+  .stage > :not(.wipe, .wdots) { position: relative; }   /* paint above the wipe, in the same layer so blending sees it */
+  .stage .lead, .stage .nav, .stage .down, #name span { mix-blend-mode: difference; }
+  .landing .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; }
+  .landing .lead { translate: calc(var(--mx, 0) * 5px) calc(var(--my, 0) * 5px); font-size: clamp(19px, 1.5vw, 22px); line-height: 1.35; max-width: 24em; }
+  .landing .lead b { font-weight: 700; }
+  .landing .nav { display: flex; gap: clamp(14px, 2.4vw, 28px); font-size: 17px; font-weight: 500; white-space: nowrap; }
+  .landing .nav a { text-decoration: none; }
+  .landing .nav a:hover { text-decoration: underline; }
 
-  /* Retro spinner below the letters */
-  .retro-spinner {
-    width: 48px;
-    height: 48px;
-    animation: spin 0.7s steps(8, end) infinite;
-    opacity: 0.7;
+  /* --cell = one letter's width. havens starts --tuck cells left of ashley and rises into the y's descender space */
+  #name {
+    --cell: 0.31em; --tuck: 0.8;
+    font-family: var(--name); font-weight: 400; line-height: 1; align-self: center;
+    font-size: min(calc((100vw - 2 * var(--gutter)) * 0.92 / (0.31 * 6.8)), calc((100svh - 230px) / 1.26));
+    width: calc(var(--cell) * (6 + var(--tuck)));
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* Letter row */
-  .loader-letters {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+  #name .row { display: flex; }
+  #name .r1 { padding-left: calc(var(--cell) * var(--tuck)); }
+  #name .r2 { margin-top: -0.36em; }   /* rises into the space under ashley, so the s sits beside the y's tail */
+  #name .L { flex: none; width: var(--cell); height: 0.8em; display: flex; align-items: center; justify-content: center; }
+  #name span {
+    display: block; user-select: none; will-change: translate; color: transparent;
+    -webkit-background-clip: text; background-clip: text;
+    /* stripe sizes come from the script in whole pixels (--sl line, --sp period) so no thin seams show up */
+    background-image: repeating-linear-gradient(180deg, var(--c, #fff) 0 var(--sl, 4px), transparent var(--sl, 4px) var(--sp, 10px));
+    translate: calc(var(--x, 0%) + var(--mx, 0) * var(--dl, 18) * 1px) calc(var(--y, 0em) - 0.035em + var(--my, 0) * var(--dl, 18) * 1px);
+    scale: 0.9 1;
   }
-  .loader-letters img {
-    height: min(52px, 8.5vw);
-    width: auto;
-    animation: letterPulse 0.75s ease-in-out infinite;
-    transform-origin: center bottom;
+  #name .r1 span { color: var(--c); background: none; }   /* ashley: solid color pixels; havens keeps the white stripes */
+  @keyframes drop { from { opacity: 0; transform: translateY(-14%); } }
+
+  .wdots { position: absolute; inset: 0; pointer-events: none; }
+  .wdots i { position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; color: #fff; mix-blend-mode: difference;
+    translate: calc(var(--mx, 0) * var(--dl) * 1px) calc(var(--my, 0) * var(--dl) * 1px); rotate: var(--r, 0deg); }
+  .wdots svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .landing .foot { display: flex; justify-content: center; }
+  .landing .down { font-size: 30px; line-height: 1; text-decoration: none; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(6px); } }
+
+  /* ── PROJECTS: even grid ── */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 3vw, 40px) var(--gap); }
+  .tile { display: block; text-decoration: none; }
+  .tile .frame { aspect-ratio: 4 / 3; }
+  .tile .frame .hint { display: none; }
+  .tile h3 { font-size: clamp(20px, 1.7vw, 23px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; margin-top: 12px; }
+  .tile .role { font-size: 17px; margin-top: 2px; }
+  .tile:hover .frame img { transform: scale(1.04); }
+  .tile:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--c); text-underline-offset: 5px; }
+  .tile .see {
+    position: absolute; z-index: 2; right: 12px; bottom: 12px;
+    background: var(--white); border: 1.5px solid var(--black); border-radius: 99px;
+    padding: 4px 14px; font-size: 16px; font-weight: 600;
+    opacity: 0; translate: 0 6px; transition: opacity 0.25s, translate 0.25s;
   }
-  @keyframes letterPulse {
-    0%,100% { transform: scale(1);    opacity: 1; }
-    50%     { transform: scale(1.25); opacity: 0.75; }
+  .tile:hover .see { opacity: 1; translate: 0 0; }
+
+  /* ── ART + FUN: your art laid out over a wall of colored-in sketches ── */
+  .artzone { position: relative; margin: 0 calc(-1 * var(--gutter)); overflow: hidden; }
+  .wall { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  /* a plain grid, filled left to right, one different sketch per tile */
+  .wall-in { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); will-change: transform; isolation: isolate; }  /* blend once, then just slide the layer */
+  .wall .sk { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--c); }
+  .wall .sk::after { content: ''; position: absolute; inset: 0; background-image: var(--grain); opacity: 0.18; mix-blend-mode: multiply; }
+  .wall .sk img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.05) brightness(1.08); opacity: 0.75; }
+
+  /* your pinned pieces: one row you can slide through */
+  .carousel { position: relative; z-index: 1; padding: 52px 0 56px; }
+  /* a marquee: two copies of your pieces slide left forever. You can swipe or drag it; it eases back to its own pace */
+  .carousel { overflow: hidden; }
+  .track { display: flex; align-items: center; width: max-content; padding: 24px 0; will-change: transform; touch-action: pan-y; cursor: grab; user-select: none; }
+  .track.grabbing { cursor: grabbing; }
+  .track img { -webkit-user-drag: none; }
+  .p {
+    position: relative; flex: none; height: clamp(240px, 26vw, 340px); aspect-ratio: var(--ar, 1);
+    margin-right: clamp(28px, 3.4vw, 52px);   /* spacing as margin, so the two copies are exactly equal */
+    cursor: zoom-in; box-shadow: 0 16px 34px rgba(0,0,0,0.32); rotate: var(--tilt, 0deg);
+    transition: scale 0.35s cubic-bezier(.3,1.6,.5,1), rotate 0.35s cubic-bezier(.3,1.6,.5,1);
   }
-  /* exit: letters pop outward */
-  #loader.leave .loader-letters img {
-    animation: letterPop 0.22s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  .p:hover { scale: 1.04; rotate: 0deg; }
+  .p .frame { --c: #f4f2ee; height: 100%; }
+  .p .frame .hint { font-size: 17px; }
+  .p .pin { position: absolute; z-index: 3; top: -20px; left: 50%; translate: -50% 0; font-size: 34px; line-height: 1; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.3)); }
+
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200; background: rgba(255,255,255,0.96);
+    display: flex; align-items: center; justify-content: center; padding: 5vh 5vw;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s; cursor: zoom-out;
   }
-  @keyframes letterPop {
-    0%   { transform: scale(1); opacity: 1; }
-    60%  { transform: scale(1.5); opacity: 0.5; }
-    100% { transform: scale(0); opacity: 0; }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox img { max-width: 100%; max-height: 90vh; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
+
+  /* ── ABOUT: pictures stretch to the height of the text ── */
+  .about { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+  .about .pics { grid-column: 1 / 6; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.3fr 1fr; gap: var(--gap); }
+  .about .pics .frame { height: 100%; min-height: 160px; }
+  .about .pics .frame:first-child { grid-column: 1 / -1; }
+  .about .pics .frame .hint { font-size: 17px; }
+  .about .pics img.sketch { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); }
+  .about .text { grid-column: 7 / 13; }
+  .about .text p { font-size: clamp(18px, 1.4vw, 20px); line-height: 1.6; }
+  .about .text p + p { margin-top: 1em; }
+  .about .text p.first { font-size: clamp(21px, 1.9vw, 26px); line-height: 1.35; }
+  .about .text b { font-weight: 700; }
+
+  /* ── CONTACT ── */
+  .contact { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: center; padding-bottom: clamp(70px, 9vw, 130px); }
+  .contact .say { grid-column: 1 / 8; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3; }
+  .contact .say a { font-weight: 700; text-decoration-thickness: 3px; text-decoration-color: var(--u, var(--pink)); text-underline-offset: 5px; }
+  .contact .say a:hover { color: var(--u, var(--pink)); }
+  .contact .phone { grid-column: 8 / 13; justify-self: center; width: min(100%, 420px); display: block; }
+  .contact .phone img { animation: hover 4s ease-in-out infinite; filter: drop-shadow(0 22px 30px rgba(0,0,0,0.6)); }
+  .contact .phone:hover img { animation: ring 0.5s linear infinite; }
+  @keyframes hover { 50% { transform: translateY(-12px) rotate(-2deg); } }
+  .cdots i { position: absolute; width: 22px; aspect-ratio: 1; border-radius: 50%; background: var(--c); }
+  .contact { position: relative; }
+  .sign { font-family: var(--name); font-size: clamp(30px, 3vw, 40px); line-height: 1; margin-top: 28px; }
+  @keyframes ring { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+
+  @media (max-width: 860px) {
+    .about .pics, .about .text, .contact .say, .contact .phone { grid-column: 1 / -1; }
+    .about .pics { grid-template-rows: auto auto; }
+    .about .pics .frame { aspect-ratio: 4 / 3; height: auto; }
+    .tiles { grid-template-columns: 1fr 1fr; }
   }
-
-  /* ════════════════════════════════════════
-     SCENE
-  ════════════════════════════════════════ */
-  .scene {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    min-height: 620px;
-    overflow: hidden;
+  @media (max-width: 700px) {
+    .landing .top { flex-direction: column; gap: 14px; }
+    .landing .nav { order: -1; gap: 16px; }
   }
-
-  .bg {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 55% 28% at 28% 18%, rgba(255,255,255,0.72) 0%, transparent 70%),
-      radial-gradient(ellipse 38% 18% at 62% 32%, rgba(255,255,255,0.52) 0%, transparent 60%),
-      linear-gradient(180deg, #a8d8f0 0%, #c4e9f8 30%, #daf2fc 60%, #eef8fd 100%);
-    z-index: 0;
-  }
-  .bg-img {
-    position: absolute;
-    inset: 0;
-    background-image: url('assets/skybg.png');
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    z-index: 1;
-  }
-
-  /* ── NAV ──
-     Key fix: the <a> tags only span the right ~160px (padding-right area).
-     The wide nav div is just for the gradient background.
-     We constrain the hover underline by setting the link width explicitly.
-  ── */
-  nav {
-    position: absolute;
-    top: 0; right: 0;
-    width: 100vw;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-end;   /* links hug the right */
-    gap: clamp(48px, 9vh, 97px);
-    padding-right: 32px;
-    background: linear-gradient(to right,
-      transparent              0%,
-      rgba(255,255,255,0.03)  30%,
-      rgba(255,255,255,0.08)  50%,
-      rgba(255,255,255,0.20)  65%,
-      rgba(255,255,255,0.50)  78%,
-      rgba(255,255,255,0.85)  90%,
-      #ffffff                100%
-    );
-    z-index: 5;
-  }
-  nav a {
-    /* constrain link to only the text width so underline doesn't stretch */
-    display: inline-block;
-    text-align: right;
-    font-family: 'DM Sans', system-ui, sans-serif;
-    font-size: 0.99rem;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    color: #222;
-    transition: color 0.2s, transform 0.2s;
-    position: relative;
-  }
-  nav a::after {
-    content: '';
-    position: absolute;
-    bottom: -3px; right: 0;
-    /* width matches only the text, not the full nav panel */
-    width: 0;
-    height: 1px;
-    background: #f03e8e;
-    transition: width 0.25s;
-  }
-  nav a:hover { color: #f03e8e; transform: translateX(-3px); }
-  nav a:hover::after { width: 100%; }
-
-  /* ── BIO ── */
-  .bio {
-    position: absolute;
-    left: 52vw;
-    top: 31%;
-    width: 230px;
-    font-size: 0.99rem;
-    font-weight: 300;
-    line-height: 1.8;
-    color: #000000;
-    z-index: 10;
-  }
-
-  /* ── NAME PNG ── */
-  .name-img {
-    position: absolute;
-    left: 12vw;
-    top: 25%;
-    width: clamp(245px, 34vw, 480px);
-    pointer-events: none;
-    z-index: 10;
-    filter: drop-shadow(0px 2px 6px rgba(0,0,0,0.10));
-  }
-
-  /* ── STATIC DECORATIVE ── */
-  .deco-graphic {
-    position: absolute;
-    left: -10%;
-    top: -11%;
-    width: clamp(875px, 46vw, 620px);
-    pointer-events: none;
-    z-index: 7;
-  }
-
-  /* ── FLOATING OBJECTS ── */
-  .obj {
-    position: absolute;
-    pointer-events: all;
-    z-index: 8;
-    opacity: 0;
-    will-change: transform;
-  }
-  .obj img {
-    width: 100%; height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-
-  /* TOP CLUSTER — bigger, closer to reference scale */
-  .obj-scissors { left: 10%;  top: 4%;   width: clamp(350px,  11vw, 152px); }
-  .obj-cube { left: 5%;  top: 4%;   width: clamp(200px,  11vw, 152px); }
-  .obj-8ball    { left: -1%;  top: 20%;   width: clamp(300px, 13vw, 180px); }
-
-  /* BOTTOM CLUSTER — much bigger, dense like reference */
-  .obj-globe    { left:  1%;  bottom: 8.3%; width: clamp(385px, 19vw, 260px); z-index:8; }
-  .obj-phone    { left: 31%;  bottom: 14%; width: clamp(300px, 18vw, 245px); z-index:8; }
-  .obj-heart    { left: 19%;  bottom:  6%; width: clamp(300px, 13vw, 175px); z-index:9;  }
-  .obj-banana   { left: 40%;  bottom:  4%; width: clamp(350px, 17vw, 230px); z-index:9;  }
-  .obj-flask    { left: 55%;  bottom: 12%; width: clamp(300px,  12vw, 160px); z-index:9;  }
-  .obj-flower   { left:  14.5%;  bottom:  2%; width: clamp(200px, 14vw, 190px); z-index:9;  }
-  .obj-ring     { left: 30%;  bottom:  0.3%; width: clamp(160px,   9vw, 125px); z-index:9;  }
-  .obj-gem      { left:  -2%;  bottom:  3.4%; width: clamp(170px,   8vw, 108px); z-index:10; }
-  .obj-dice     { left: 40%;  bottom:  1.5%; width: clamp(180px,   9vw, 118px); z-index:9;  }
-  .obj-worm     { left: 59%;  bottom:  1%; width: clamp(210px, 12vw, 162px); z-index:9;  }
-  .obj-bug      { left: 54%;  bottom: 14%; width: clamp(80px,   5vw,  70px); z-index:10; }
-
-  /* ── FLOAT ANIMATIONS ── */
-  @keyframes float1 {
-    0%,100% { transform: translateY(0)    rotate(var(--rot, -2deg)); }
-    50%     { transform: translateY(-12px) rotate(calc(var(--rot, -2deg) + 4deg)); }
-  }
-  @keyframes float2 {
-    0%,100% { transform: translateY(0)   rotate(var(--rot, 3deg)); }
-    50%     { transform: translateY(-9px) rotate(calc(var(--rot, 3deg) - 4deg)); }
-  }
-  @keyframes float3 {
-    0%,100% { transform: translateY(-5px) rotate(var(--rot, -1deg)); }
-    50%     { transform: translateY( 7px) rotate(calc(var(--rot, -1deg) + 3deg)); }
-  }
-  .float1 { animation: float1 var(--dur,6s) ease-in-out infinite; opacity:1; }
-  .float2 { animation: float2 var(--dur,7s) ease-in-out infinite; opacity:1; }
-  .float3 { animation: float3 var(--dur,6.5s) ease-in-out infinite; opacity:1; }
-
-  /* ════════════════════════════════════════
-     MOBILE  (≤ 768px)
-     Layout: name top-left, nav horizontal bottom bar,
-     objects fill full frame as dense collage, no white panel.
-  ════════════════════════════════════════ */
-  @media (max-width: 768px) {
-
-    html, body { overflow: hidden; }
-
-    .scene { min-height: 100svh; }
-
-    /* Hide desktop nav gradient panel */
-    nav {
-      position: absolute;
-      top: auto;
-      bottom: 0; left: 0; right: 0;
-      width: 100%;
-      height: 52px;
-      flex-direction: row;
-      justify-content: center;
-      align-items: center;
-      gap: 0;
-      padding: 0 12px;
-      background: rgba(255,255,255,0.82);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-top: 1px solid rgba(0,0,0,0.06);
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: none;
-      z-index: 20;
-    }
-    nav::-webkit-scrollbar { display: none; }
-    nav a {
-      font-size: 0.62rem;
-      letter-spacing: 0.02em;
-      color: #222;
-      padding: 0 7px;
-      white-space: nowrap;
-      transform: none !important;
-    }
-    nav a::after { bottom: -2px; }
-
-    /* Name: top-left, smaller */
-    .name-img {
-      left: 12vw;
-      top: 2%;
-      width: clamp(150px, 58vw, 300px);
-      filter: drop-shadow(0px 1px 4px rgba(0,0,0,0.15));
-    }
-
-    /* Bio: below name */
-    .bio {
-      left: 3vw;
-      top: 34%;
-      width: 52vw;
-      font-size: 0.9rem;
-      line-height: 1.7;
-    }
-
-    /* Loop graphic: big, top-left bleed */
-    .deco-graphic {
-      left: -9%;
-      top: -7%;
-      width: clamp(230px, 70vw, 340px);
-      z-index: 9;
-    }
-
-    /* ── MOBILE OBJECT POSITIONS
-       Dense collage filling the whole frame.
-       Top objects cluster across upper area,
-       bottom objects pile across lower half.
-    ── */
-
-    /* TOP */
-    .obj-scissors { left: 62%;  top: -2%;  width: 30vw; }
-    .obj-cube { left: 66%;  top: 20%;  width: 22vw; }
-    .obj-8ball    { left: 54%;  top: 25%;  width: 15vw; }
-
-    /* BOTTOM — spread across full width, pushed up since nav takes bottom */
-    .obj-globe    { left:  0%;  bottom: 16%; width: 32vw; z-index:11; }
-    .obj-phone    { left: 20%;  bottom: 20%; width: 30vw; z-index:10; }
-    .obj-heart    { left: 19%;  bottom: 10%; width: 21vw; z-index:9;  }
-    .obj-banana   { left: 38%;  bottom:  9%; width: 29vw; z-index:9;  }
-    .obj-flask    { left: 60%;  bottom: 18%; width: 19vw; z-index:8;  }
-    .obj-flower   { left:  9%;  bottom:  8%; width: 24vw; z-index:8;  }
-    .obj-ring     { left: 14%;  bottom:  6%; width: 16vw; z-index:9;  }
-    .obj-gem      { left:  3%;  bottom:  7%; width: 13vw; z-index:10; }
-    .obj-dice     { left: 55%;  bottom:  8%; width: 15vw; z-index:9;  }
-    .obj-worm     { left: 62%;  bottom:  7%; width: 22vw; z-index:8;  }
-    .obj-bug      { left: 58%;  bottom: 26%; width:  9vw; z-index:10; }
+  @media (max-width: 520px) {
+    .tiles { grid-template-columns: 1fr; }
+    .mast nav a[href="#art"] { display: none; }
+    .mast .name { font-size: 30px; white-space: nowrap; }
+    .mast nav { gap: 12px; font-size: 16px; }
   }
 </style>
 </head>
 <body>
 
-  <div id="loader">
-    <!-- "now loading" spelled with individual letter PNGs -->
-    <!-- filenames per your spec: n, o-2, w, (space), L, o, A, d, i, n, g -->
-    <div class="loader-letters" id="loader-letters">
-      <img src="assets/letters/n.png"   alt="n">
-      <img src="assets/letters/o2.png" alt="o">
-      <img src="assets/letters/w.png"   alt="w">
-      <img src="assets/letters/L.png"   alt=" " style="margin-left:14px">
-      <img src="assets/letters/O.png"   alt="o">
-      <img src="assets/letters/A.png"   alt="a">
-      <img src="assets/letters/d.png"   alt="d">
-      <img src="assets/letters/i.png"   alt="i">
-      <img src="assets/letters/n.png"   alt="n">
-      <img src="assets/letters/g.png"   alt="g">
+<header class="mast" id="mast">
+  <a class="name" href="#top">Ashley Havens</a>
+  <nav><a href="#projects">Projects</a><a href="#art">Art + fun</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<!-- LANDING -->
+<section class="landing" id="top">
+ <div class="stage">
+  <div class="wipe" aria-hidden="true"></div>
+  <div class="wdots" id="wdots" aria-hidden="true"></div>
+  <div class="top">
+    <p class="lead"><b>Human-centered designer</b> interested in live and digital experiences, visual art, music, and sustainability, with a commitment to designing for impact and social good.</p>
+    <nav class="nav"><a href="#projects">Projects</a><a href="#art">Art + fun</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+  <h1 class="name" id="name" aria-label="ashley havens"></h1>
+  <div class="foot"><a class="down" href="#projects" aria-label="Scroll down">↓</a></div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="sec-head d-squig"><h2>Projects</h2></div>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<!-- ART + FUN -->
+<section class="sec" id="art">
+  <div class="sec-head d-squig"><h2>Art + fun</h2></div>
+  <div class="artzone" id="artzone">
+    <div class="wall" aria-hidden="true"><div class="wall-in" id="wall"></div></div>
+    <div class="carousel">
+      <div class="track" id="board"></div>
     </div>
-    <svg class="retro-spinner" viewBox="0 0 62 62" xmlns="http://www.w3.org/2000/svg">
-      <g transform="translate(31,31)">
-        <rect x="-3.5" y="-29" width="7" height="16" rx="3.5" fill="#111" opacity="1"    transform="rotate(0)"/>
-        <rect x="-3.5" y="-29" width="7" height="16" rx="3.5" fill="#111" opacity="0.82" transform="rotate(45)"/>
-        <rect x="-3.5" y="-29" width="7" height="16" rx="3.5" fill="#111" opacity="0.62" transform="rotate(90)"/>
-        <rect x="-3.5" y="-29" width="7" height="16" rx="3.5" fill="#111" opacity="0.46" transform="rotate(135)"/>
-        <rect x="-3.5" y="-29" width="7" height="16" rx="3.5" fill="#111" opacity="0.33" transform="rotate(180)"/>
-        <rect x="-3.5" y="-29" width="7" height="16" rx="3.5" fill="#111" opacity="0.22" transform="rotate(225)"/>
-        <rect x="-3.5" y="-29" width="7" height="16" rx="3.5" fill="#111" opacity="0.13" transform="rotate(270)"/>
-        <rect x="-3.5" y="-29" width="7" height="16" rx="3.5" fill="#111" opacity="0.06" transform="rotate(315)"/>
-      </g>
-    </svg>
   </div>
+</section>
 
-  <!-- ══ MAIN SCENE ══ -->
-  <div class="scene">
-
-    <div class="bg"></div>
-    <div class="bg-img"></div>
-
-    <!-- Static decorative -->
-    <img class="deco-graphic" src="assets/bggraphic.png" alt="" loading="eager">
-
-    <!-- Nav (wide div for gradient, links are inline-block so underline is text-width only) -->
-    <nav>
-      <a href="pages/projects.html">projects</a>
-      <a href="pages/experience.html">experience</a>
-      <a href="pages/design.html">design</a>
-      <a href="pages/awards.html">awards</a>
-      <a href="pages/contact.html">contact</a>
-    </nav>
-
-
-    <!-- Name PNG -->
-    <img class="name-img" src="assets/ashleyhavens.png" alt="ashley havens">
-
-    <!-- Bio -->
-    <p class="bio">Ashley Havens is a human-centered designer studying Design at Stanford, interested in live and digital experiences, visual art, music, and sustainability — with a commitment to designing for impact and social good.</p>
-
-    <!-- TOP CLUSTER -->
-    <div class="obj obj-scissors" data-float="2" data-dur="7.5s" data-rot="120deg"><img src="assets/scissors.png"  alt="scissors" loading="lazy"></div>
-    <div class="obj obj-cube" data-float="2" data-dur="7.5s" data-rot="2deg"><img src="assets/cube.png"  alt="cube" loading="lazy"></div>
-    <div class="obj obj-8ball"    data-float="3" data-dur="6s"   data-rot="2deg" ><img src="assets/8ball.png"     alt="8ball"    loading="lazy"></div>
-
-    <!-- BOTTOM CLUSTER -->
-    <div class="obj obj-globe"    data-float="2" data-dur="7s"   data-rot="-5deg"><img src="assets/globe.png"     alt="globe"    loading="eager"></div>
-    <div class="obj obj-phone"    data-float="1" data-dur="5s"   data-rot="4deg" ><img src="assets/phone.png"     alt="phone"    loading="lazy"></div>
-    <div class="obj obj-heart"    data-float="3" data-dur="6s"   data-rot="-3deg"><img src="assets/heart.png"     alt="heart"    loading="lazy"></div>
-    <div class="obj obj-banana"   data-float="2" data-dur="5.5s" data-rot="2deg" ><img src="assets/bananas.png"   alt="bananas"  loading="lazy"></div>
-    <div class="obj obj-flask"    data-float="1" data-dur="6.5s" data-rot="-4deg"><img src="assets/flask.png"     alt="flask"    loading="lazy"></div>
-    <div class="obj obj-flower"   data-float="3" data-dur="6s"   data-rot="6deg" ><img src="assets/flower.png"    alt="flower"   loading="lazy"></div>
-    <div class="obj obj-ring"     data-float="2" data-dur="5s"   data-rot="-2deg"><img src="assets/ring.png"      alt="ring"     loading="lazy"></div>
-    <div class="obj obj-gem"      data-float="1" data-dur="5.5s" data-rot="3deg" ><img src="assets/gem.png"       alt="gem"      loading="lazy"></div>
-    <div class="obj obj-dice"     data-float="3" data-dur="4.5s" data-rot="-5deg"><img src="assets/dice.png"      alt="dice"     loading="lazy"></div>
-    <div class="obj obj-worm"     data-float="2" data-dur="5s"   data-rot="4deg" ><img src="assets/worm.png"      alt="worm"     loading="lazy"></div>
-    <div class="obj obj-bug"      data-float="1" data-dur="4s"   data-rot="-3deg"><img src="assets/ladybug.png"   alt="ladybug"  loading="lazy"></div>
-
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="sec-head d-squig"><h2>More about me</h2></div>
+  <div class="about">
+    <div class="pics">
+      <div class="frame" id="about-1" style="--c:#25aee4"></div>
+      <div class="frame" id="about-2" style="--c:#f3446b"></div>
+      <div class="frame" id="about-3" style="--c:#fba000"></div>
+    </div>
+    <div class="text">
+      <p class="first">I’m studying <b>Design (B.S.) at Stanford</b>, Class of 2028, with a focus on Human Behavior and Multi-Stakeholder Research in the School of Engineering.</p>
+      <p>My background is in environmental health. As an Environmental Health Intern at <b>Comite Civico Del Valle</b>, I advised and mentored a cohort of twelve high school students, and spoke at public workshops hosted by CalEPA’s State Water Resources Control Board, presenting research and community concerns at state-level hearings.</p>
+      <p>As a Research Assistant at the <b>SDSU Research Foundation</b>, I oversaw a study with ATMO® developing a personal air monitoring toolkit and mobile app that gives the public greater access to air monitoring, indoors and out. And since 2022 I’ve been a California Legislative Ambassador for the <b>American Cancer Society</b>, advocating for regional policies and state bills that put human health first, especially where air and water quality are concerned.</p>
+      <p>In 2023 I received a Congressional Certificate of Recognition and a California Legislature Assembly Certificate of Recognition. I’ve been a Taco Bell Live Más Scholar since 2022, and I took 2nd place at the Stanford Designathon ft. Framer in 2025, then 1st place in 2026.</p>
+      <p>These days I mostly live in Figma, Photoshop, Illustrator, Premiere Pro, and Procreate, with some Unity3D, Canva, CapCut, and a little Python, HTML/CSS, and Java.</p>
+    </div>
   </div>
+</section>
 
+<!-- CONTACT -->
+<section class="sec dark" id="contact">
+  <div class="sec-head d-squig"><h2 class="ttl" style="--dot:var(--green)">contact</h2></div>
+  <div class="contact">
+    <p class="say">I’d love to hear about internships, collaborations, or anything weird! Email me at <a style="--u:var(--yellow)" href="mailto:ashleyhavens00@gmail.com">ashleyhavens00@gmail.com</a> or find me on <a style="--u:var(--blue)" href="https://linkedin.com/in/ashleyhavens" target="_blank" rel="noopener">LinkedIn</a>.<br>I’m based in Stanford, CA.<span class="sign" style="display:block">talk soon ✶</span></p>
+    <a class="phone" href="mailto:ashleyhavens00@gmail.com" aria-label="Email Ashley"><img src="assets/phone.png" alt="A red rotary phone"></a>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script src="assets/data.js"></script>
 <script>
-  // Stagger letter pulse animations
-  document.querySelectorAll('.loader-letters img').forEach((img, i) => {
-    img.style.animationDelay = (i * 0.07) + 's';
+  const SPOT = [   // print-ink primaries, sampled from the reference posters
+    '#ee3a37', '#f3446b', '#ec1e8c', '#e0529c', '#f7911e', '#fba000', '#eab213', '#f2e100',
+    '#d9e021', '#8dc63f', '#4cb748', '#0e8344', '#12a79a', '#39a0d1', '#25aee4', '#9fdcea',
+    '#1c6fb8', '#2c2f7c', '#5a3a8f', '#7540a3', '#8a1f5c', '#e87878', '#a3b18f', '#c8c1c4',
+  ];
+  const INKS = ['#e30613', '#009a3d', '#00a6e6', '#ffeb00', '#ffaedb'];   // the five confetti inks (contact)
+  const fine = matchMedia('(pointer: fine)').matches;
+  const small = matchMedia('(max-width: 700px)').matches;
+
+  // ── landing name: ashley in solid color pixel letters, havens in white stripes, tucked under it.
+  // x nudges letters slightly out of line; dl = how far each drifts with the mouse.
+  const NAME = [
+    [ { ch: 'a', c: '#00a6e6' }, { ch: 's', c: '#ffaedb', x: '4%' }, { ch: 'h', c: '#009a3d', x: '-4%' },
+      { ch: 'l', c: '#ffeb00' }, { ch: 'e', c: '#e30613' }, { ch: 'y', c: '#ffaedb', x: '3%' } ],
+    [ { ch: 'h' }, { ch: 'a', x: '4%' }, { ch: 'v', x: '-4%' }, { ch: 'e' }, { ch: 'n', x: '4%' }, { ch: 's', x: '-4%' } ],
+  ];
+  const nameEl = document.getElementById('name');
+  NAME.forEach((row, r) => {
+    const line = document.createElement('div');
+    line.className = `row r${r + 1}`; line.setAttribute('aria-hidden', 'true');
+    row.forEach((L, i) => {
+      const vars = { c: L.c, x: L.x, dl: 12 + (i * 7 + r * 5) % 13, d: `${(r * 6 + i) * 0.06}s` };
+      line.insertAdjacentHTML('beforeend', `<div class="L" style="${Object.entries(vars).filter(([, v]) => v != null).map(([k, v]) => `--${k}:${v}`).join(';')}"><span>${L.ch}</span></div>`);
+    });
+    nameEl.appendChild(line);
   });
 
-  // Float animations
-  document.querySelectorAll('.obj').forEach((el, i) => {
-    el.style.setProperty('--rot', el.dataset.rot || '0deg');
-    el.style.setProperty('--dur', el.dataset.dur || '6s');
-    setTimeout(() => el.classList.add('float' + el.dataset.float), 350 + i * 55);
-  });
-
-  // Loader — bounce up once the page is ready (never waits more than 2.5s)
-  let loaderGone = false;
-  const hideLoader = () => {
-    if (loaderGone) return;
-    loaderGone = true;
-    const loader = document.getElementById('loader');
-    if (!loader) return;
-    loader.classList.add('leave');
-    setTimeout(() => loader.remove(), 900);
+  // havens stripes in whole pixels: thinner lines, no hairline seams
+  const snapStripes = () => {
+    const fs = parseFloat(getComputedStyle(nameEl).fontSize);
+    const period = Math.max(4, Math.round(fs * 0.03)), line = Math.max(2, Math.round(period * 0.45));
+    nameEl.style.setProperty('--sp', period + 'px'); nameEl.style.setProperty('--sl', line + 'px');
   };
-  window.addEventListener('load', () => setTimeout(hideLoader, 900));
-  setTimeout(hideLoader, 2500);
+  snapStripes(); addEventListener('resize', snapStripes);
+
+  // a few little white doodles on the black (dot, star, spiky burst, heart, spiral), clear of the text;
+  // they invert with everything else on scroll
+  const burst = Array.from({ length: 24 }, (_, k) => {
+    const a = k * Math.PI / 12, rr = k % 2 ? 22 : 50;
+    return `${(50 + Math.cos(a) * rr).toFixed(1)},${(50 + Math.sin(a) * rr).toFixed(1)}`;
+  }).join(' ');
+  const SHAPES = [
+    '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="currentColor"/></svg>',
+    '<svg viewBox="0 0 100 100"><path fill="currentColor" d="M50 2 L62 36 L98 37 L69 59 L80 95 L50 74 L20 95 L31 59 L2 37 L38 36 Z"/></svg>',
+    `<svg viewBox="0 0 100 100"><polygon fill="currentColor" points="${burst}"/></svg>`,
+    '<svg viewBox="0 0 100 100"><path fill="currentColor" d="M50 90 C20 68 4 50 4 30 C4 14 16 4 29 4 C39 4 46 10 50 19 C54 10 61 4 71 4 C84 4 96 14 96 30 C96 50 80 68 50 90 Z"/></svg>',
+    '<svg viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" d="M50 50 C50 42 62 42 62 52 C62 64 44 66 40 52 C35 36 58 28 70 40 C84 54 74 80 52 82 C28 84 14 62 20 40 C26 18 52 8 72 16"/></svg>',
+  ];
+  const wdots = document.getElementById('wdots');
+  const placeWhiteDots = () => {
+    let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const box = wdots.getBoundingClientRect();
+    const keepOut = [...document.querySelectorAll('.stage .lead, .stage .nav, .stage .down, #name .L, #name span')].map(el => el.getBoundingClientRect());
+    const r = small ? 12 : 19;
+    const hits = (x, y) => keepOut.some(k => x + r + 40 > k.left && x - r - 40 < k.right && y + r + 40 > k.top && y - r - 55 < k.bottom);
+    const pts = []; wdots.innerHTML = '';
+    for (let tries = 0; pts.length < (small ? 6 : 10) && tries < 3000; tries++) {
+      const x = 40 + rnd() * (box.width - 80), y = 40 + rnd() * (box.height - 80);
+      if (hits(box.left + x, box.top + y) || pts.some(([px, py]) => Math.hypot(px - x, py - y) < (small ? 90 : 200))) continue;
+      pts.push([x, y]);
+      wdots.insertAdjacentHTML('beforeend', `<i style="--x:${(x - r) | 0}px;--y:${(y - r) | 0}px;--s:${r * 2}px;--dl:${(10 + rnd() * 26) | 0};--r:${((rnd() - 0.5) * 50) | 0}deg">${SHAPES[(pts.length - 1) % SHAPES.length]}</i>`);
+    }
+  };
+  document.fonts.ready.then(placeWhiteDots);
+  let reDots; addEventListener('resize', () => { clearTimeout(reDots); reDots = setTimeout(placeWhiteDots, 200); });
+
+  // landing only: everything drifts a little opposite the cursor (eased, so it glides)
+  if (fine && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const land = document.querySelector('.landing');
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const step = () => {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      land.style.setProperty('--mx', cx.toFixed(4)); land.style.setProperty('--my', cy.toFixed(4));
+      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(step) : 0;
+    };
+    land.addEventListener('pointermove', e => {
+      tx = -(e.clientX / innerWidth - 0.5) * 2; ty = -(e.clientY / innerHeight - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    land.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(step); });
+  }
+
+  // scrolling down raises the white wipe while the landing scrolls away (0 = all black, 1 = all white),
+  // and the header slides in near the end
+  const landing = document.getElementById('top'), stageEl = landing.querySelector('.stage');
+  const mast = document.getElementById('mast');
+  let scrollTick = false;
+  const onScroll = () => {
+    scrollTick = false;
+    const h = stageEl.offsetHeight;
+    const p = Math.min(1, Math.max(0, scrollY / (h * 0.75)));   // fully white by the time 3/4 of the landing has scrolled by
+    stageEl.style.setProperty('--p', p.toFixed(4));
+    mast.classList.toggle('show', scrollY > h * 0.6);
+  };
+  addEventListener('scroll', () => { if (!scrollTick) { scrollTick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // ── project tiles
+  const tiles = document.getElementById('tiles');
+  PROJECTS.forEach(p => {
+    const a = document.createElement('a');
+    a.className = 'tile';
+    a.href = `pages/project.html?p=${p.slug}`;
+    a.style.setProperty('--c', p.color);
+    a.innerHTML = `<div class="frame"></div><h3>${p.title}</h3><div class="role">${p.role}</div>`;
+    const frame = a.querySelector('.frame');
+    // tile photo: the cover, or the first section photo when there's no cover
+    fillFrame(frame, `work/${p.slug}`, p.images[0] || p.sections[0].images[0], '');
+    frame.insertAdjacentHTML('beforeend', '<span class="see">See more →</span>');
+    tiles.appendChild(a);
+  });
+
+  // ── art + fun: pinned pieces in a sliding row. Each keeps its own shape (ar = width / height).
+  const SHAPES_AR = { '1': 1, '2': 0.73, '3': 1.333, '4': 1.5, '5': 1.333, '7': 1.333, '8': 1.058 };
+  const board = document.getElementById('board');
+  const box = document.getElementById('lightbox');
+  // the row is built twice, back to back; the CSS slides it left by exactly one set and repeats.
+  // Each copy loads its own image (copying the element early would copy the empty placeholder).
+  [false, true].forEach(isCopy => ART.forEach((piece, i) => {
+    const el = document.createElement('div');
+    el.className = 'p';
+    if (isCopy) el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = `--ar:${SHAPES_AR[piece.file] || 1};--tilt:${[-2, 1.5, -1, 2, -1.5, 1, -2.5][i % 7]}deg`;
+    el.innerHTML = `<div class="frame"></div><span class="pin" style="rotate:${[-38, -24, -32, -20, -42, -28, -34][i % 7]}deg">📌</span>`;
+    const frame = el.firstChild;
+    fillFrame(frame, 'art', piece, '');
+    frame.querySelector('.hint')?.remove();   // never show the file-name note in the carousel
+    el.addEventListener('click', () => {
+      const img = frame.querySelector('img');
+      if (img) { box.querySelector('img').src = img.src; box.classList.add('open'); }
+    });
+    board.appendChild(el);
+  }));
+  // motion: x = how far the row has slid. It drifts at BASE px/s; a swipe or drag adds speed (either way),
+  // which then eases back to BASE. One full set is `period` wide, so x wraps without a visible jump.
+  const BASE = 45;
+  let x = 0, v = BASE, lastT = performance.now(), dragging = false, dragX = 0, dragMoved = 0, dragV = 0;
+  const period = () => board.scrollWidth / 2;
+  const tick = t => {
+    const dt = Math.max(0, Math.min(0.064, (t - lastT) / 1000)); lastT = t;
+    if (!dragging) {
+      v += (BASE - v) * Math.min(1, dt * 1.6);   // ease back to the normal pace over a second or two
+      x += v * dt;
+    }
+    const P = period();
+    if (P > 0) x = ((x % P) + P) % P;
+    board.style.transform = `translate3d(${-x}px, 0, 0)`;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  // trackpad / shift-scroll sideways
+  board.addEventListener('wheel', e => {
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+    if (!d) return;                              // plain vertical scrolling still scrolls the page
+    e.preventDefault();
+    x += d; v = BASE + Math.max(-900, Math.min(900, d * 12));
+  }, { passive: false });
+  // drag with mouse or finger
+  board.addEventListener('pointerdown', e => {
+    dragging = true; dragMoved = 0; dragX = e.clientX; dragV = 0;
+    board.setPointerCapture(e.pointerId); board.classList.add('grabbing');
+  });
+  board.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const d = dragX - e.clientX; dragX = e.clientX;
+    x += d; dragMoved += Math.abs(d); dragV = dragV * 0.6 + d * 60 * 0.4;   // rough px/s, smoothed
+  });
+  const release = () => { if (!dragging) return; dragging = false; board.classList.remove('grabbing'); v = BASE + Math.max(-1400, Math.min(1400, dragV)); };
+  board.addEventListener('pointerup', release); board.addEventListener('pointercancel', release);
+  // a drag shouldn't count as a click that opens the big view
+  board.addEventListener('click', e => { if (dragMoved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
+  box.addEventListener('click', () => box.classList.remove('open'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
+
+  // ── the colored sketch wall behind it: a still patchwork that shifts a little as you scroll.
+  // Light tints of the five landing inks, so it stays bright and sits back behind the art.
+  const WALL = ['#ffc6e6', '#fff38a', '#9fdcf5', '#8fdcaa', '#ff9a9e'];
+  const zone = document.getElementById('artzone'), wall = document.getElementById('wall');
+  const cols = small ? 5 : 11;   // small tiles so the wall reads as texture
+  wall.style.setProperty('--cols', cols);
+  const rows = Math.ceil(zone.offsetHeight * 1.35 / (zone.offsetWidth / cols * 1.25)) + 1;   // enough rows to cover it while it shifts
+  for (let k = 0; k < cols * rows; k++) {
+    wall.insertAdjacentHTML('beforeend',
+      `<div class="sk" style="--c:${WALL[(k + Math.floor(k / cols) * 2) % WALL.length]}"><img src="assets/sketches/${SKETCHES[k % SKETCHES.length]}.jpg" alt="" loading="lazy"></div>`);
+  }
+  let ticking = false;
+  const shift = () => {
+    ticking = false;
+    const r = zone.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = (innerHeight - r.top) / (innerHeight + r.height);   // 0 → 1 while it passes by
+    wall.style.transform = `translate3d(0, ${-p * r.height * 0.25}px, 0)`;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(shift); } }, { passive: true });
+  shift();
+
+  // confetti on the contact band
+  document.querySelector('#contact').insertAdjacentHTML('afterbegin', '<div class="cdots" aria-hidden="true">' +
+    [[62, 14, 0], [88, 8, 2], [96, 46, 3], [70, 86, 4], [48, 92, 1], [8, 90, 3]].map(([x, y, k]) => `<i style="left:${x}%;top:${y}%;--c:${INKS[k]}"></i>`).join('') + '</div>');
+
+  // ── about photo slots: assets/about/1.jpg, 2.jpg, 3.jpg
+  fillFrame(document.getElementById('about-1'), 'about', { file: '1' }, '');
+  fillFrame(document.getElementById('about-2'), 'about', { file: '2' }, '');
+  fillFrame(document.getElementById('about-3'), 'about', { file: '3' }, '');
 </script>
 </body>
 </html>

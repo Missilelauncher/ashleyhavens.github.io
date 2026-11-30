@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashley Havens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .opener {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap);
+    padding: clamp(32px, 5vw, 64px) var(--gutter) 0;
+  }
+  .opener .side { grid-column: 1 / 5; }
+  .opener h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; margin-top: 10px; }
+  .opener .role { font-size: 17px; font-weight: 500; margin-top: 10px; }
+  .opener .date { font-family: var(--serif); font-style: italic; font-size: 18px; }
+  .opener .story { grid-column: 6 / 13; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; }
+  .opener .story p + p { margin-top: 0.8em; }
+
+  /* gallery: full, half + half, wide + narrow, full */
+  .gallery {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(24px, 3vw, 40px) var(--gap);
+    padding: clamp(36px, 5vw, 64px) var(--gutter) 0;
+  }
+  .gallery figure { grid-column: 1 / -1; }
+  .gallery .frame { aspect-ratio: 16 / 9; }
+  .gallery .g1, .gallery .g2 { grid-column: span 6; }
+  .gallery .g1 .frame, .gallery .g2 .frame { aspect-ratio: 4 / 5; }
+  .gallery .g3 { grid-column: 1 / 8; }
+  .gallery .g3 .frame { aspect-ratio: 4 / 3; }
+  .gallery .g4 { grid-column: 8 / 13; align-self: end; }
+  .gallery .g4 .frame { aspect-ratio: 3 / 4; }
+
+  /* projects with sections: description stays on the left while the photos scroll by on the right */
+  .split {
+    display: grid; grid-template-columns: minmax(260px, 4fr) 8fr; gap: clamp(32px, 5vw, 80px);
+    padding: clamp(32px, 5vw, 64px) var(--gutter) 0; align-items: start;
+  }
+  .desc { position: sticky; top: 90px; }
+  .desc h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+  .desc .role { font-size: 17px; font-weight: 500; margin-top: 10px; }
+  .desc .date { font-family: var(--serif); font-style: italic; font-size: 18px; }
+  .desc .story { margin-top: 22px; font-size: clamp(18px, 1.35vw, 20px); line-height: 1.5; }
+  .desc .story p + p { margin-top: 0.8em; }
+  .story .link a { font-weight: 700; text-decoration-thickness: 2px; text-decoration-color: var(--c); text-underline-offset: 4px; }
+  .work { display: flex; flex-direction: column; gap: clamp(48px, 6vw, 80px); }
+  .cover .frame { aspect-ratio: 16 / 9; }   /* fills the photo column */
+  .section h2 { font-size: clamp(21px, 1.8vw, 25px); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 16px; }
+  /* spaced-out grid: one row per section, as many across as there are photos, so it always fills the width */
+  .section .grid { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: clamp(28px, 3vw, 44px) clamp(20px, 2.4vw, 36px); }
+  .section .frame { aspect-ratio: var(--shape, 4/3); }
+  .section .frame img { cursor: zoom-in; }
+  /* random: the image, with its button centered underneath */
+  .rand { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .rand .frame { width: 100%; }
+  /* collage: cut-out covers, scattered and tilted */
+  .c-wrap { position: relative; container-type: inline-size; }
+  .c-wrap::before { content: ''; display: block; padding-top: calc(var(--ch) * 1%); }
+  .cut {
+    position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1cqw); width: calc(var(--w) * 1%);
+    rotate: var(--r); z-index: var(--z);
+    filter: drop-shadow(0 14px 22px rgba(0,0,0,0.28)) drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+    transition: rotate 0.35s cubic-bezier(.3,1.6,.5,1), scale 0.35s cubic-bezier(.3,1.6,.5,1);
+  }
+  .cut:hover { rotate: 0deg; scale: 1.06; z-index: 10; }
+  .cut .frame { aspect-ratio: var(--ar); background: none; }
+  .cut .frame::before, .cut .frame::after { display: none; }
+  @media (max-width: 600px) {
+    .c-wrap::before { display: none; }
+    .c-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; padding: 10px 6px; }
+    .cut { position: relative; left: auto; top: auto; width: auto; }
+  }
+  /* graphics: banners stacked on the left, flyers beside; heights line up */
+  .g-wrap { display: grid; grid-template-columns: 0.94fr 1fr 1fr; gap: clamp(20px, 2.4vw, 36px); align-items: start; }
+  .g-stack { display: flex; flex-direction: column; gap: 12px; }
+  .graphics .frame { aspect-ratio: var(--shape); }
+  .randbtn {
+    flex: none; border: 0; cursor: pointer; background: #000; color: #fff; border-radius: 99px;
+    padding: 16px 24px; font: 700 18px/1 var(--sans); letter-spacing: 0.04em;
+    transition: rotate 0.3s cubic-bezier(.3,1.6,.5,1), scale 0.2s;
+  }
+  .randbtn:hover { scale: 1.05; }
+  .randbtn:active { scale: 0.96; }
+  @media (max-width: 860px) { .g-wrap { grid-template-columns: 1fr 1fr; } .g-stack { grid-column: 1 / -1; } }
+  @media (max-width: 860px) {
+    .split { grid-template-columns: 1fr; }
+    .desc { position: static; }
+    .section .grid { grid-template-columns: repeat(min(var(--cols), 2), 1fr); }
+    .section .grid figure { grid-column: auto !important; }
+  }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200; background: rgba(255,255,255,0.96);
+    display: flex; align-items: center; justify-content: center; padding: 5vh 5vw;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s; cursor: zoom-out;
+  }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox img { max-width: 100%; max-height: 90vh; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
+  @media (max-width: 820px) { .section .grid figure { width: calc((100% - var(--gap)) / 2); } }
+
+  /* back button: a spiky black oval with BACK in white */
+  .back {
+    display: block; width: 190px; aspect-ratio: 19 / 11; position: relative;
+    margin: clamp(60px, 8vw, 110px) var(--gutter) 0; text-decoration: none; rotate: 4deg;
+    transition: rotate 0.35s cubic-bezier(.3,1.6,.5,1), scale 0.35s cubic-bezier(.3,1.6,.5,1);
+  }
+  .back svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .back span {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 22px; letter-spacing: 0.06em;
+  }
+  .back:hover { rotate: 0deg; scale: 1.06; }
+
+  @media (max-width: 820px) {
+    .opener .side, .opener .story { grid-column: 1 / -1; }
+    .gallery .g1, .gallery .g2 { grid-column: span 6; }
+    .gallery .g3, .gallery .g4 { grid-column: 1 / -1; }
+    .gallery .g4 .frame { aspect-ratio: 4 / 3; }
+  }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <a class="name" href="../index.html">Ashley Havens</a>
+  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#art">Art + fun</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+
+<main id="project"></main>
+
+<footer class="colophon">
+  <a href="mailto:ashleyhavens00@gmail.com">ashleyhavens00@gmail.com</a>
+  <a href="https://linkedin.com/in/ashleyhavens" target="_blank" rel="noopener">linkedin.com/in/ashleyhavens</a>
+  <span>Stanford, CA</span>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script>
+  const slug = new URLSearchParams(location.search).get('p');
+  const i = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
+  const p = PROJECTS[i];
+  document.title = `${p.title} · Ashley Havens`;
+
+  const main = document.getElementById('project');
+  main.style.setProperty('--c', p.color);
+  const opener = `
+      <div class="side">
+        <h1>${p.title}</h1>
+        <div class="role">${p.role}</div>
+        <div class="date">${p.date}</div>
+      </div>
+      <div class="story">${p.story.map(s => `<p>${s}</p>`).join('')}
+        ${p.link ? `<p class="link"><a href="${p.link.href}" target="_blank" rel="noopener">${p.link.text} ↗</a></p>` : ''}</div>`;
+  main.innerHTML = (p.sections ? `
+    <div class="split">
+      <aside class="desc">${opener}</aside>
+      <div class="work">
+        ${p.images[0] ? `<figure class="cover"><div class="frame" data-img="0"></div><figcaption>${p.images[0].caption}</figcaption></figure>` : ''}
+        ${p.sections.map((sec, si) => sec.random ? `<section class="section random" style="--shape:${sec.shape || '4/3'}">
+          <h2>${sec.title}</h2>
+          <div class="rand"><div class="frame" data-rand="${si}"></div><button class="randbtn" data-rand-btn="${si}">${sec.random}</button></div>
+        </section>` : sec.layout === 'collage' ? `<section class="section collage" style="--ch:${sec.height}">
+          ${sec.title ? `<h2>${sec.title}</h2>` : ''}
+          <div class="c-wrap">${sec.images.map((img, k) => `<div class="cut" style="--x:${img.x};--y:${img.y};--w:${img.w};--ar:${img.ar};--r:${img.r}deg;--z:${k % 3 + 1}"><div class="frame" data-sec="${si}" data-k="${k}"></div></div>`).join('')}</div>
+        </section>` : sec.layout === 'graphics' ? `<section class="section graphics">
+          ${sec.title ? `<h2>${sec.title}</h2>` : ''}
+          <div class="g-wrap">
+            <div class="g-stack">${sec.images.map((img, k) => img.stack ? `<div class="frame" style="--shape:${img.shape}" data-sec="${si}" data-k="${k}"></div>` : '').join('')}</div>
+            ${sec.images.map((img, k) => img.stack ? '' : `<div class="frame g-side" style="--shape:${img.shape}" data-sec="${si}" data-k="${k}"></div>`).join('')}
+          </div>
+        </section>` : `<section class="section" style="--cols:${sec.rows ? 12 : (sec.cols || sec.images.length)};--shape:${sec.shape || '4/3'}">
+          ${sec.title ? `<h2>${sec.title}</h2>` : ''}
+          <div class="grid">${sec.images.map((img, k) => {
+            // with rows: [4, 3], photo k spans 12 / (photos in its row) of 12 columns
+            let span = '';
+            if (sec.rows) { let n = k, r = 0; while (n >= sec.rows[r]) n -= sec.rows[r++]; span = ` style="grid-column: span ${12 / sec.rows[r]}"`; }
+            return `<figure${span}><div class="frame" data-sec="${si}" data-k="${k}"></div><figcaption>${img.caption}</figcaption></figure>`;
+          }).join('')}</div>
+        </section>`).join('')}
+      </div>
+    </div>` : `
+    <section class="opener">${opener}</section>
+    <section class="gallery">
+      ${p.images.map((img, k) => `<figure class="g${k}"><div class="frame" data-img="${k}"></div><figcaption>${img.caption}</figcaption></figure>`).join('')}
+    </section>`) + `
+    <a class="back" href="../index.html#projects" aria-label="Back to projects">
+      <svg viewBox="0 0 190 110" aria-hidden="true"><polygon points="190.0,55.0 171.7,62.8 184.3,73.8 162.5,77.5 167.8,90.4 145.1,89.5 142.5,102.6 121.6,97.4 111.5,109.2 95.0,100.1 78.5,109.2 68.4,97.4 47.5,102.6 44.9,89.5 22.2,90.4 27.5,77.6 5.7,73.8 18.3,62.8 0.0,55.0 18.3,47.2 5.7,36.2 27.5,32.5 22.2,19.6 44.9,20.5 47.5,7.4 68.4,12.6 78.5,0.8 95.0,9.9 111.5,0.8 121.6,12.6 142.5,7.4 145.1,20.5 167.8,19.6 162.5,32.5 184.3,36.2 171.7,47.2"/></svg><span>BACK</span>
+    </a>`;
+  main.querySelectorAll('[data-img]').forEach(f => fillFrame(f, `work/${p.slug}`, p.images[+f.dataset.img], '../'));
+  main.querySelectorAll('[data-sec]').forEach(f => fillFrame(f, `work/${p.slug}`, p.sections[+f.dataset.sec].images[+f.dataset.k], '../'));
+
+  // random sections: one image at a time; the button swaps in a different one
+  main.querySelectorAll('[data-rand]').forEach(f => {
+    const list = p.sections[+f.dataset.rand].images;
+    let cur = Math.floor(Math.random() * list.length);
+    const show = () => fillFrame(f, `work/${p.slug}`, list[cur], '../');
+    show();
+    main.querySelector(`[data-rand-btn="${f.dataset.rand}"]`).addEventListener('click', e => {
+      let next; do { next = Math.floor(Math.random() * list.length); } while (next === cur && list.length > 1);
+      cur = next; show();
+      e.currentTarget.style.rotate = `${(Math.random() - 0.5) * 10}deg`;
+    });
+  });
+
+  // click a section photo to see it full size
+  document.body.insertAdjacentHTML('beforeend', '<div class="lightbox" id="lightbox"><img alt=""></div>');
+  const box = document.getElementById('lightbox');
+  main.addEventListener('click', e => {
+    const img = e.target.closest('.section .frame img');
+    if (img) { box.querySelector('img').src = img.src; box.classList.add('open'); }
+  });
+  box.addEventListener('click', () => box.classList.remove('open'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
+</script>
+</body>
+</html>
