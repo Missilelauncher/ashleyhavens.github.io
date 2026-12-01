@@ -92,7 +92,7 @@ window.PROJECTS = [
       'I’m the designated script writer, formation and prop designer, and announcer for pregame and halftime shows at football games in Stanford Stadium.',
       'I work alongside Stanford Athletics to approve concepts, create graphics for the Jumbotron, and announce scripts live at games.'
     ],
-    images: [{ file: 'game-field', caption: '' }],
+    images: [{ file: 'game-halftime', caption: '' }],
     sections: [
       // graphics: jumbotron banners stacked in a column, flyers beside them
       { title: 'Graphics', layout: 'graphics', images: [
@@ -110,7 +110,7 @@ window.PROJECTS = [
         { file: 'game-stadium', caption: '' },
         { file: 'game-sunset', caption: '' },
         { file: 'game-pressbox', caption: '' },
-        { file: 'game-halftime', caption: '' },
+        { file: 'game-field', caption: '' },
         { file: 'prop-1', caption: '' },
         { file: 'prop-2', caption: '' },
         { file: 'game-rehearsal', caption: '' } ] }
