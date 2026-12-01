@@ -80,6 +80,13 @@ footer.colophon {
 footer.colophon a { text-decoration: none; }
 footer.colophon a:hover { text-decoration: underline; }
 
+/* phones: keep the header on one line */
+@media (max-width: 520px) {
+  .mast .name { font-size: 30px; white-space: nowrap; }
+  .mast nav { gap: 12px; font-size: 16px; }
+  .mast nav a[href$="#art"] { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
