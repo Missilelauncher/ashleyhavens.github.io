@@ -67,6 +67,20 @@ a { color: inherit; text-underline-offset: 3px; }
 .frame .hint { position: relative; z-index: 1; padding: 12px 14px; font-family: var(--serif); font-style: italic; font-size: 17px; }
 .frame.filled .hint { display: none; }
 
+/* white with soft rainbow haze around the edges (toastworks logo) */
+.frame.haze {
+  background:
+    radial-gradient(ellipse at 50% 50%, #fff 30%, rgba(255,255,255,0) 72%),
+    radial-gradient(circle at 0% 0%, #ffaedb, transparent 55%),
+    radial-gradient(circle at 100% 0%, #ffeb00, transparent 55%),
+    radial-gradient(circle at 100% 100%, #00a6e6, transparent 55%),
+    radial-gradient(circle at 0% 100%, #8fdcaa, transparent 55%),
+    radial-gradient(circle at 50% 0%, #ffb36b, transparent 45%),
+    radial-gradient(circle at 50% 100%, #c9a6ff, transparent 45%),
+    #fff;
+}
+.frame.haze::after { opacity: 0.12; }
+
 figure figcaption, .cap { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.35; margin-top: 8px; }
 figure figcaption:empty { display: none; }
 

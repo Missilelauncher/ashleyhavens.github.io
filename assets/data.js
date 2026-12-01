@@ -127,7 +127,7 @@ window.PROJECTS = [
       'I co-launched a Stanford d.school-affiliated project merging food and relationships through interactive social experiences.',
       'I facilitated relationship-building activities and manned the Toast Bar at Satellite Session pop-up events.'
     ],
-    images: [{ file: 'cover', caption: '', fit: 'contain' }],
+    images: [{ file: 'cover', caption: '', fit: 'contain', bg: 'haze' }],
     sections: [
       { title: 'The Toast Bar', shape: '4/5', images: [
         { file: 'bar-cart', caption: 'The Toast Bar' },
@@ -154,9 +154,9 @@ window.PROJECTS = [
     sections: [
       // fit: every photo keeps its own shape and the row lines up at one height, filling the width
       { title: 'Research', layout: 'fit', images: [
-        { file: 'app-score', caption: 'Air quality score', ar: 0.462 },
-        { file: 'app-map', caption: 'Personal exposure map', ar: 0.462 },
-        { file: 'notes', caption: 'Bathroom project meeting notes', ar: 0.98 } ] }
+        { file: 'app-score', caption: 'Dashboard (beta)', ar: 0.462 },
+        { file: 'app-map', caption: 'Personal exposure map (beta)', ar: 0.462 },
+        { file: 'notes', caption: '', ar: 0.98 } ] }
     ]
   }
 ];
@@ -170,6 +170,7 @@ window.fillFrame = (frame, dir, img, base) => {
   const el = new Image();
   el.alt = img.caption || '';
   if (img.fit === 'contain') el.className = 'contain';
+  if (img.bg) frame.classList.add(img.bg);   // e.g. 'haze': white with a soft rainbow glow (styles.css)
   let i = 0;
   el.onerror = () => { if (++i < exts.length) el.src = `${path}.${exts[i]}`; };
   el.onload = () => {
