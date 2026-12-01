@@ -161,6 +161,9 @@
         ${p.sections.map((sec, si) => sec.random ? `<section class="section random" style="--shape:${sec.shape || '4/3'}">
           <h2>${sec.title}</h2>
           <div class="rand"><div class="frame" data-rand="${si}"></div><button class="randbtn" data-rand-btn="${si}">${sec.random}</button></div>
+        </section>` : sec.layout === 'fit' ? `<section class="section">
+          ${sec.title ? `<h2>${sec.title}</h2>` : ''}
+          <div class="grid" style="grid-template-columns:${sec.images.map(img => img.ar + 'fr').join(' ')}">${sec.images.map((img, k) => `<figure><div class="frame" style="aspect-ratio:${img.ar}" data-sec="${si}" data-k="${k}"></div><figcaption>${img.caption}</figcaption></figure>`).join('')}</div>
         </section>` : sec.layout === 'collage' ? `<section class="section collage" style="--ch:${sec.height}">
           ${sec.title ? `<h2>${sec.title}</h2>` : ''}
           <div class="c-wrap">${sec.images.map((img, k) => `<div class="cut" style="--x:${img.x};--y:${img.y};--w:${img.w};--ar:${img.ar};--r:${img.r}deg;--z:${k % 3 + 1}"><div class="frame" data-sec="${si}" data-k="${k}"></div></div>`).join('')}</div>

@@ -73,9 +73,9 @@ window.PROJECTS = [
     sections: [
       // collage: covers cut out of the photos and scattered. x, w = % of the column; y = % of the column width; r = tilt
       { title: '', layout: 'collage', height: 96, images: [
-        { file: 'cut-americana',   ar: 0.771, x: 1,  y: 4,  w: 30, r: -5 },
+        { file: 'cover-jollywood', ar: 0.727, x: 1,  y: 4,  w: 30, r: -5 },
         { file: 'cut-dangerous',   ar: 0.735, x: 34, y: 0,  w: 29, r: 3 },
-        { file: 'cover-jollywood', ar: 0.727, x: 67, y: 6,  w: 31, r: -2 },
+        { file: 'cut-americana',   ar: 0.771, x: 67, y: 6,  w: 31, r: -2 },
         { file: 'cut-join',        ar: 0.931, x: 6,  y: 50, w: 33, r: 3 },
         { file: 'cut-cool',        ar: 0.777, x: 42, y: 47, w: 29, r: -4 },
         { file: 'cut-roses',       ar: 0.5,   x: 75, y: 49, w: 22, r: 5 } ] }
@@ -150,13 +150,13 @@ window.PROJECTS = [
       'I oversaw a study in partnership with ATMO® on the development of a personal air monitoring toolkit and mobile application, allowing greater public access to air monitoring in indoor and outdoor locations.',
       'I personally engaged with local lawmakers and spoke at public workshops hosted by CalEPA, presenting research and community concerns.'
     ],
-    images: [
-      { file: 'cover', caption: 'The air monitoring toolkit' },
-      { file: '1', caption: 'Mobile application' },
-      { file: '2', caption: 'Monitoring indoors and outdoors' },
-      { file: '3', caption: 'Speaking at a CalEPA workshop' },
-      { file: '4', caption: '' },
-      { file: '5', caption: '' }
+    images: [{ file: 'cover', caption: '' }],
+    sections: [
+      // fit: every photo keeps its own shape and the row lines up at one height, filling the width
+      { title: 'Research', layout: 'fit', images: [
+        { file: 'app-score', caption: 'Air quality score', ar: 0.462 },
+        { file: 'app-map', caption: 'Personal exposure map', ar: 0.462 },
+        { file: 'notes', caption: 'Bathroom project meeting notes', ar: 0.98 } ] }
     ]
   }
 ];
