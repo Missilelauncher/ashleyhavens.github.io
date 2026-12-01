@@ -131,7 +131,7 @@ window.PROJECTS = [
     sections: [
       { title: 'The Toast Bar', shape: '4/5', images: [
         { file: 'bar-cart', caption: 'The Toast Bar' },
-        { file: 'bar-team', caption: 'The team at the Spark' },
+        { file: 'bar-team', caption: 'The team at the d.school' },
         { file: 'posters', caption: 'Toast posters' } ] },
       { title: 'Satellite Session pop-up', shape: '4/3', images: [
         { file: 'popup-1', caption: 'Setting the table' },
